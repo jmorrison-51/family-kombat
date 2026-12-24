@@ -3,14 +3,16 @@
 const AT = { eye: 16, counts: 20, sway: 24, bones: 36, room: 64 * 12 };
 AT.shots = AT.bones + 2 * AT.room; AT.dots = AT.shots + 20; AT.mostDots = 160; AT.hud = AT.dots + AT.mostDots * 8; AT.all = AT.hud + 8;
 const $ = id => document.getElementById(id);
+const build = new URL(import.meta.url).search;      // a number for every build (Program.cs): the page's own style may be an old one the browser kept
+if (build) document.querySelector('link[rel=stylesheet]').href = 'css/app.css' + build;
 
 // ---------------------------------------------------------------- the family's files
 
 let lock = null, keys = null;       // locked files: see tools/Fight.Lock
 
-async function get(name) {
+async function get(name, cache) {
 	const file = keys ? await secret(name) : name;
-	const r = await fetch('data/' + file);
+	const r = await fetch('data/' + file, { cache: cache || 'default' });
 	if (!r.ok) throw new Error('Could not fetch part of the game (' + r.status + ')');
 	const all = await r.arrayBuffer();
 	return keys ? crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(0, 12) }, keys.key, all.slice(12)) : all;
@@ -53,7 +55,17 @@ export async function open(password) {
 	return '';
 }
 
-export const text = async name => new TextDecoder().decode(await get(name));
+// Who and what is in the game: always asked for anew (a few hundred bytes where nothing has changed), so that people hear of somebody new at once (News.cs)
+let known = '';
+const now = async () => new TextDecoder().decode(await get('index.json', 'no-cache'));
+export const index = async () => known = await now();
+export async function newer() { let n; try { n = await now(); } catch { return ''; } if (n === known) return ''; return known = n; }
+export async function again() {
+	const parts = ['./', 'css/app.css' + build, import.meta.url, new URL('together.js' + build, import.meta.url)];
+	try { for (const r of await Promise.all(parts.map(p => fetch(p, { cache: 'reload' })))) { if (!r.ok) return; await r.arrayBuffer(); } } catch { return; }
+	location.reload();
+	await new Promise(() => { });       // (until the page is gone)
+}
 export const keep = (name, value) => { try { localStorage.setItem('fk-' + name, value); } catch { } };
 export const kept = name => { try { return localStorage.getItem('fk-' + name); } catch { return null; } };
 

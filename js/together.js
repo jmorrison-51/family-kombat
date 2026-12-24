@@ -2,7 +2,7 @@
 // At home they meet at the PC that lends the game (tools/Fight.Home). On the internet they meet at public message services, which see only
 // scrambled bytes: the key and the meeting place's name come from the family password. As soon as they can they talk straight to each other (WebRTC);
 // until then, and wherever a network does not let them, messages keep going by way of the meeting place.
-import { family } from './stage.js';
+const { family } = await import('./stage.js' + new URL(import.meta.url).search);      // (the same one Program.cs loads, not another)
 
 // Free ones for light use; either will do. every: ms between a fight's messages (measured 2026-12-23: the second drops what comes faster than ten a second)
 const SERVICES = [{ at: 'wss://broker.hivemq.com:8884/mqtt', every: 38 }, { at: 'wss://broker.emqx.io:8084/mqtt', every: 110 }];

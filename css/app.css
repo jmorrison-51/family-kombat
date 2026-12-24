@@ -48,6 +48,14 @@ input { font: 18px system-ui; padding: 11px 12px; border-radius: 8px; border: 0;
 @keyframes dots { from { max-width: 0; } to { max-width: 1.4em; } }
 .note { position: fixed; left: 50%; top: 34vmin; transform: translateX(-50%); padding: 1.6vmin 3.4vmin; border-radius: 10px; background: var(--dark); font: 900 max(16px, 5vmin)/1.2 var(--fat); white-space: nowrap; }
 .note.under { top: auto; bottom: calc(22vmin + var(--b)); color: var(--gold); }
+/* somebody new: .fresh when the game opens, .news while it is open, .flash in a fight (nothing to tap there, between the thumbs) */
+.fresh p { font-size: max(16px, 5.4vmin); text-shadow: 0 0 6px #000, 0 0 3px #000, 0 1px 2px #000; } .fresh p b, .news b, .flash b { font-family: var(--fat); color: var(--gold); }
+.news { position: fixed; z-index: 6; left: 50%; top: 1.4vmin; transform: translateX(-50%); display: flex; align-items: center; gap: 1.6vmin; width: max-content; max-width: calc(100vw - var(--l) - var(--r) - 12px); padding: 1vmin 1.4vmin 1vmin 3vmin; border-radius: 14px; background: #14111c; border: 2px solid var(--gold); box-shadow: 0 2px 14px #000; animation: come .3s ease-out; }
+.news p { margin: 0; font-size: max(15px, 4.2vmin); line-height: 1.15; }
+body[data-screen=title] .news { left: auto; right: calc(1.6vmin + var(--r)); top: auto; bottom: calc(1.6vmin + var(--b)); transform: none; flex-wrap: wrap; justify-content: center; width: min(29vw, 300px); padding: 2vmin; text-align: center; } body[data-screen=title] .news p { width: 100%; }
+body[data-screen=over] .news { top: auto; bottom: calc(33vmin + var(--b)); }
+.flash { position: fixed; left: calc(49vmin + var(--l)); right: calc(66vmin + var(--r)); bottom: calc(1.6vmin + var(--b)); width: fit-content; margin: 0 auto; padding: 1vmin 2.4vmin; border-radius: 10px; background: var(--dark); font-size: max(13px, 3.8vmin); line-height: 1.15; text-align: center; pointer-events: none !important; animation: come .3s ease-out; }
+@keyframes come { from { opacity: 0; } }
 .low { position: fixed; left: 50%; bottom: calc(1.6vmin + var(--b)); transform: translateX(-50%); display: flex; align-items: center; justify-content: center; gap: 2.4vmin; padding: 1.4vmin 2vmin; max-width: calc(100vw - var(--l) - var(--r) - 8px); }
 .turn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 4px; }
 .turn span { grid-column: 1 / -1; font: 900 max(11px, 2.9vmin)/1.1 var(--fat); color: var(--gold); text-align: center; letter-spacing: .06em; }
