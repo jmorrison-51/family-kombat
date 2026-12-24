@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "Fight.Web",
   "resources": {
-    "hash": "sha256-kZye+EGIeJ5bSMoNgEDaiGq+xeHxbnV1U8S7ngvf9bI=",
+    "hash": "sha256-pFTV+9xO/c9wCGL4UIkMNj7enE3Xvegtq7ow1DKm9EY=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-9NoXeVUo4WNrEqrjAp/y3Yc8NmDcymQkzMGOIbIpGio="
     },
@@ -13,9 +13,9 @@
     },
     "coreAssembly": {},
     "assembly": {
-      "Fight.Body.wasm": "sha256-Mnr6TLp0BCqXcGcCwqDPpLpSdOZ0ZcWD3aI8fZY46jQ=",
-      "Fight.Core.wasm": "sha256-+QE5gj8BLFcPmQa0Vq+YQPUtaLtt1J6E52gpfWkfv74=",
-      "Fight.Web.wasm": "sha256-1Aj12zmHMJrv0PScUM/kItuaKGHRIb29BXkACeAyVv8=",
+      "Fight.Body.wasm": "sha256-MtstFq401zraTMDtgOr44iPJ9Khuoq+thUodVxKlgl0=",
+      "Fight.Core.wasm": "sha256-Cwq0JYH4pgej0y+QcupHof3c6M1W5s5y2hRf7gf/B+0=",
+      "Fight.Web.wasm": "sha256-CRZmqZnCcFPe5IhMiwfVw6bWGBYL8nObKHlFG9K99NU=",
       "GodotSharp.wasm": "sha256-Tk/W2XZg+6H0YujvP5ROjmWdW298mrdONQGfssDkSp0=",
       "Microsoft.AspNetCore.Components.Web.wasm": "sha256-wiSF+7xc/O9UHeZ8xYvQ77kF5+tmeS3ArouUF52PhU4=",
       "Microsoft.AspNetCore.Components.WebAssembly.wasm": "sha256-d+diyK6+8erCAiFyh39LWo6Sf42Vi//PaqVQP6lmsGo=",
