@@ -22,7 +22,7 @@ h3 { font-size: 5vmin; line-height: 1.1; text-align: center; color: #ff8f78; tex
 .card { background: var(--dark); border-radius: 14px; padding: 2.4vmin 3vmin; }
 form.card { display: flex; flex-direction: column; gap: 12px; min-width: min(80vw, 320px); text-align: left; }
 label.show { display: flex; align-items: center; gap: 8px; font-size: 15px; } label.show input { width: auto; }
-input { font: 18px system-ui; padding: 11px 12px; border-radius: 8px; border: 0; width: 100%; user-select: text; -webkit-user-select: text; }
+input { font: 18px system-ui; padding: 11px 12px; border-radius: 8px; border: 0; width: 100%; user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; touch-action: manipulation; }
 .bad { color: #ff9c8c; margin: 0; }
 .help { max-width: 760px; text-align: left; font-size: max(13px, 3.5vmin); max-height: 74vh; overflow: auto; touch-action: pan-y; }
 .help p { margin: 0 0 .55em; } .help b { color: var(--gold); }

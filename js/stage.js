@@ -400,7 +400,8 @@ function lift(e) {
 	else if (fingers.has(e.pointerId)) { press(e.pointerId, null); fingers.delete(e.pointerId); }
 }
 addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
-for (const t of ['gesturestart', 'contextmenu', 'dblclick']) addEventListener(t, e => e.preventDefault());
+// (not where something is typed: Paste is in that menu)
+for (const t of ['gesturestart', 'contextmenu', 'dblclick']) addEventListener(t, e => { if (!e.target.closest?.('input')) e.preventDefault(); });
 
 function buttons() {
 	const out = [stickBits, 0];
