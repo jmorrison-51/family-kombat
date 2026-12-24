@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Family Kombat</title>
+	<base href="./">
+	<meta name="theme-color" content="#14111c">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<meta name="apple-mobile-web-app-title" content="Family Kombat">
+	<link rel="manifest" href="manifest.webmanifest">
+	<link rel="icon" type="image/png" href="icon-192.png">
+	<link rel="apple-touch-icon" href="icon-192.png">
+	<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-screen="loading">
+	<canvas id="stage"></canvas>
+	<div id="words" aria-live="polite"></div>
+	<div id="pads" aria-hidden="true">
+		<div id="stick"><div id="knob"></div></div>
+		<div id="hits">
+			<div data-b="kick" style="left:35%;top:70%">KICK</div>
+			<div data-b="punch" style="left:19%;top:38%">PUNCH</div>
+			<div data-b="powerkick" style="left:69%;top:62%">POWER<br>KICK</div>
+			<div data-b="power" style="left:53%;top:30%">POWER<br>PUNCH</div>
+			<div data-b="special" class="hot" style="left:70%;top:-3%">SPECIAL</div>
+			<div data-b="block" style="left:1%;top:70%">BLOCK</div>
+			<div data-b="throw" style="left:30%;top:4%">THROW</div>
+		</div>
+	</div>
+	<div id="app"><div class="page"><h1>FAMILY KOMBAT</h1><p>Loading&hellip;</p></div></div>
+	<div id="turnit">Turn your phone sideways to fight</div>
+	<div id="blazor-error-ui">Something went wrong. <a href="" class="reload">Start again</a></div>
+	<script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>
