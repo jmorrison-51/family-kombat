@@ -1,7 +1,9 @@
 :root { --gold: #ffcc38; --red: #db2a1f; --dark: rgba(18, 15, 26, .82); --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px); --b: env(safe-area-inset-bottom, 0px);
 	--fat: Impact, Haettenschweiler, "HelveticaNeue-CondensedBlack", "AvenirNextCondensed-Heavy", "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #14111c; color: #fff; font: 500 15px/1.35 system-ui, "Segoe UI", sans-serif; overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14111c; color: #fff; font: 500 15px/1.35 system-ui, "Segoe UI", sans-serif; overscroll-behavior: none; }
+body { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+body[data-screen=locked] { touch-action: auto; user-select: auto; -webkit-user-select: auto; -webkit-touch-callout: default; }
 #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 #app, #words { position: fixed; inset: 0; pointer-events: none; }
 #app > * { pointer-events: auto; }
@@ -23,7 +25,8 @@ h3 { font-size: 5vmin; line-height: 1.1; text-align: center; color: #ff8f78; tex
 form.card { display: flex; flex-direction: column; gap: 12px; min-width: min(80vw, 320px); text-align: left; }
 label.show { display: flex; align-items: center; gap: 8px; font-size: 15px; } label.show input { width: auto; }
 input { font: 18px system-ui; padding: 11px 12px; border-radius: 8px; border: 0; width: 100%; user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; touch-action: manipulation; }
-.bad { color: #ff9c8c; margin: 0; }
+.bad, .hint { color: #ff9c8c; margin: 0; } .hint { max-width: 340px; font-size: 14px; }
+.paste { flex: none; color: var(--gold); border-color: var(--gold); font-size: 18px; padding: 0 14px; } .nopaste .paste { display: none; }
 .help { max-width: 760px; text-align: left; font-size: max(13px, 3.5vmin); max-height: 74vh; overflow: auto; touch-action: pan-y; }
 .help p { margin: 0 0 .55em; } .help b { color: var(--gold); }
 .side { position: fixed; top: 50%; transform: translateY(-54%); width: min(31vw, 340px); display: flex; flex-direction: column; gap: 1.2vmin; padding: 2vmin; }

@@ -401,7 +401,21 @@ function lift(e) {
 }
 addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
 // (not where something is typed: Paste is in that menu)
-for (const t of ['gesturestart', 'contextmenu', 'dblclick']) addEventListener(t, e => { if (!e.target.closest?.('input')) e.preventDefault(); });
+for (const t of ['gesturestart', 'contextmenu', 'dblclick']) addEventListener(t, e => { if (screen !== 'locked' && !e.target.closest?.('input')) e.preventDefault(); });
+// PASTE beside the password: some phones never show their own menu for it. The browser may ask first, or show a bubble that has to be tapped.
+if (!navigator.clipboard?.readText) document.body.classList.add('nopaste');
+addEventListener('click', async e => {
+	const button = e.target.closest?.('[data-paste]');
+	if (!button) return;
+	const box = $(button.dataset.paste), hint = button.closest('form').querySelector('.hint');
+	let text = null;
+	try { text = (await navigator.clipboard.readText()).trim(); } catch { }
+	hint.hidden = !!text;
+	hint.textContent = text === null ? 'The browser did not allow that. Press and hold in the box and choose Paste, or type it.' : 'Nothing has been copied yet.';
+	if (!text) { box.focus(); return; }
+	box.value = text;
+	box.dispatchEvent(new Event('input', { bubbles: true }));
+});
 
 function buttons() {
 	const out = [stickBits, 0];
